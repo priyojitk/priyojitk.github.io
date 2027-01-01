@@ -16,17 +16,13 @@ const footers = [
     title: "Tools",
     links: [{ name: "UUID Tools", ref: "/uuid" }],
   },
-  {
-    title: "Other",
-    links: [{ name: "Disclaimer", ref: "/disclaimer" }],
-  },
 ];
 
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-slate-100">
       <div className="max-w-5xl mx-auto px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <p className="font-semibold text-slate-900">{PROFILE.name}</p>
             <p className="text-sm text-slate-600 mt-1">
