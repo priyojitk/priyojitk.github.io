@@ -1,48 +1,51 @@
-"use client";
-import { Facebook, Github, Linkedin, Twitter } from "lucide-react";
-import Link from "next/link";
+import { Facebook, Github, Linkedin, Mail } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
 
-function social() {
+export default function Social() {
   const socials = [
     {
-      title: "Github",
+      title: "GitHub",
       icon: Github,
-      link: "//github.com/priyojitk",
-      color: "black",
+      href: PROFILE.github,
+      external: true,
     },
     {
-      title: "Linkedin",
+      title: "LinkedIn",
       icon: Linkedin,
-      link: "//www.linkedin.com/in/priyojit-kharibam-16b138107/",
-      color: "#0A66C2",
+      href: PROFILE.linkedin,
+      external: true,
+    },
+    {
+      title: "Email",
+      icon: Mail,
+      href: `mailto:${PROFILE.email}`,
+      external: false,
     },
     {
       title: "Facebook",
       icon: Facebook,
-      link: "//fb.com/priyojit.kharibam",
-      color: "#3b5998",
-    },
-    {
-      title: "Twitter",
-      icon: Twitter,
-      link: "#",
-      color: "#00acee",
+      href: "https://fb.com/priyojit.kharibam",
+      external: true,
     },
   ];
+
   return (
-    <div className="flex flex-col gap-2">
-      <h3 className="text-2xl">Let&apos;s connect</h3>
-      <ul className="flex flex-row gap-2">
-        {socials.map((social, i) => (
-          <li key={i}>
-            <Link href={social.link} target="_blank">
-              <social.icon />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="flex items-center gap-3">
+      {socials.map((item) => (
+        <li key={item.title}>
+          <a
+            href={item.href}
+            aria-label={item.title}
+            title={item.title}
+            {...(item.external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:border-slate-300 hover:text-slate-900 transition-colors"
+          >
+            <item.icon className="h-4 w-4" />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
-
-export default social;

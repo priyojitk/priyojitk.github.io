@@ -1,45 +1,51 @@
-import React from "react";
-import Social from "../social/social";
 import Link from "next/link";
+import Social from "../social/social";
 import { CURRENT_YEAR } from "@/config";
+import { PROFILE } from "@/data/portfolio";
+
 const footers = [
   {
-    title: "Links",
+    title: "Portfolio",
     links: [
-      { name: "UUID Tools", ref: "/uuid" },
-      { name: "uuid", ref: "/uuid" },
+      { name: "Projects", ref: "/#projects" },
+      { name: "Experience", ref: "/#experience" },
+      { name: "Skills", ref: "/#skills" },
     ],
   },
   {
-    title: "Other Links",
+    title: "Tools",
+    links: [{ name: "UUID Tools", ref: "/uuid" }],
+  },
+  {
+    title: "Other",
     links: [{ name: "Disclaimer", ref: "/disclaimer" }],
   },
-  {
-    title: "About",
-    links: [
-      {
-        name: "About me",
-        ref: "/resume",
-      },
-    ],
-  },
 ];
+
 export default function Footer() {
   return (
-    <footer className="mt-8 pt-4 bg-gray-100 border-t">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <footer className="mt-16 border-t border-slate-200 bg-slate-100">
+      <div className="max-w-5xl mx-auto px-6 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <Social />
+            <p className="font-semibold text-slate-900">{PROFILE.name}</p>
+            <p className="text-sm text-slate-600 mt-1">
+              {PROFILE.title} · {PROFILE.location}
+            </p>
+            <div className="mt-4">
+              <Social />
+            </div>
           </div>
-          {footers.map((footer, index) => (
-            <div key={index}>
-              <h5 className="font-semibold text-gray-800">{footer.title}</h5>
-              <ul className="mt-2 space-y-1">
-                {footer.links.map((link, i) => (
-                  <li key={i}>
+          {footers.map((footer) => (
+            <div key={footer.title}>
+              <h5 className="font-semibold text-slate-900 text-sm">
+                {footer.title}
+              </h5>
+              <ul className="mt-2.5 space-y-1.5 text-sm">
+                {footer.links.map((link) => (
+                  <li key={link.ref}>
                     <Link
-                      className="text-gray-600 hover:text-gray-800"
+                      className="text-slate-600 hover:text-slate-900 transition-colors"
                       href={link.ref}
                     >
                       {link.name}
@@ -51,8 +57,8 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <div className="bg-gray-900 text-white text-center py-2 mt-4">
-        &copy; {CURRENT_YEAR}
+      <div className="bg-slate-900 text-slate-300 text-center text-xs py-3">
+        &copy; {CURRENT_YEAR} {PROFILE.name}
       </div>
     </footer>
   );

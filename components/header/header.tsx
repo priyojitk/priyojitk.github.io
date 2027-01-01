@@ -1,26 +1,30 @@
 import Link from "next/link";
-import React from "react";
 
 export default function Header() {
   const links = [
+    { title: "Projects", ref: "/#projects" },
+    { title: "Experience", ref: "/#experience" },
+    { title: "Skills", ref: "/#skills" },
     { title: "Resume", ref: "/resume" },
-    { title: "About", ref: "/about" },
   ];
 
   return (
-    <header className="bg-gray-100 border-b py-4 mb-6">
-      <div className="container mx-auto flex flex-wrap justify-between items-center px-4">
-        <Link href="/" className="text-xl font-semibold text-gray-800">
+    <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200">
+      <div className="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4 px-6 py-4">
+        <Link
+          href="/"
+          className="text-lg font-bold tracking-tight text-slate-900 hover:text-blue-600 transition-colors"
+        >
           Priyojit Kharibam
         </Link>
 
-        <nav>
-          <ul className="flex space-x-4">
-            {links.map((menu, i) => (
-              <li key={i}>
+        <nav className="flex flex-wrap items-center gap-5 text-sm font-medium">
+          <ul className="flex flex-wrap items-center gap-5">
+            {links.map((menu) => (
+              <li key={menu.ref}>
                 <Link
                   href={menu.ref}
-                  className="text-gray-600 hover:text-gray-800 transition-colors"
+                  className="text-slate-600 hover:text-slate-900 transition-colors"
                 >
                   {menu.title}
                 </Link>
