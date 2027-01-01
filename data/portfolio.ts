@@ -138,7 +138,7 @@ export const PROJECTS: ProjectItem[] = [
       "Live order lifecycle tracking and order history",
       "Media and asset storage backed by Cloudflare R2",
     ],
-    tags: ["Web App", "Android App", "Order Tracking", "Scheduling"],
+    tags: ["Android", "Web", "REST APIs", "Cloudflare R2"],
     links: [
       { label: "Live Demo", href: "https://pklaundry.netlify.app/" },
       {
@@ -198,7 +198,7 @@ export const PROJECTS: ProjectItem[] = [
       "Festival and regional observance highlights",
       "Offline-friendly experience with no account or login required",
     ],
-    tags: ["Android App", "Web App", "Localization", "Cultural Dates"],
+    tags: ["Android", "Web", "Offline-First"],
     links: [
       { label: "Live Web App", href: "https://manipuri-calendar.github.io/" },
       {
@@ -228,7 +228,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "EdTech Platform",
     description:
       "Online learning application supporting structured course modules, lesson progression, enrollment management, and student assessments.",
-    tags: ["Courses", "Progress Tracking", "EdTech"],
+    tags: ["React", "Next.js", "REST APIs"],
     links: [{ label: "Live Demo", href: "https://visionelearning.vercel.app/" }],
   },
   {
@@ -236,14 +236,14 @@ export const PROJECTS: ProjectItem[] = [
     category: "E-Commerce",
     description:
       "Rapid-delivery storefront engineered for fast product discovery, cart & checkout flows, live inventory updates, and last-mile order status.",
-    tags: ["Quick Commerce", "Cart & Checkout", "Order Fulfillment"],
+    tags: ["Web", "Mobile", "REST APIs"],
   },
   {
     title: "Event Management System",
     category: "Platform",
     description:
       "Full-featured event platform for creating events, managing attendee registrations, ticketing workflows, and schedule coordination.",
-    tags: ["Event Booking", "Ticketing", "Attendee Management"],
+    tags: ["React", "Next.js", "REST APIs"],
     links: [{ label: "Live Demo", href: "https://ems-ticket.vercel.app/" }],
   },
   {
@@ -251,7 +251,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Developer Utility",
     description:
       "Lightweight browser-based utility for generating and working with UUIDs, hosted directly on this portfolio.",
-    tags: ["Next.js", "Developer Tool"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     links: [{ label: "Open Tool", href: "/uuid" }],
   },
 ];

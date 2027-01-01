@@ -33,6 +33,13 @@ export default function Resume() {
           >
             GitHub
           </a>
+          <span aria-hidden="true">|</span>
+          <a
+            href="https://priyojitk.github.io/"
+            className="text-blue-600 hover:underline"
+          >
+            Portfolio
+          </a>
         </p>
       </header>
 
@@ -155,13 +162,16 @@ export default function Resume() {
         <h2 className="text-xl font-semibold text-gray-800">Skills</h2>
         <dl className="mt-2 grid grid-cols-[7.5rem_1fr] gap-y-2 text-gray-700">
           <dt className="font-semibold">Languages</dt>
-          <dd>Java</dd>
+          <dd>Java, TypeScript, SQL</dd>
           <dt className="font-semibold">Frameworks</dt>
-          <dd>Spring Boot</dd>
+          <dd>Spring Boot, React, Next.js</dd>
           <dt className="font-semibold">Data</dt>
           <dd>MySQL, Oracle Database, Cloudflare R2</dd>
           <dt className="font-semibold">Engineering</dt>
-          <dd>Microservices, payment APIs, fault tolerance, Resilience4j</dd>
+          <dd>
+            Microservices, REST APIs, Payment APIs (Pay-in &amp; Withdrawal),
+            Idempotency &amp; Reconciliation, Fault Tolerance, Resilience4j
+          </dd>
         </dl>
       </section>
     </div>
